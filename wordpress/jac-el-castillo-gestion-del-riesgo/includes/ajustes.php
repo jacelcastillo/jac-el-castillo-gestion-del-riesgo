@@ -5,7 +5,7 @@ const GR_NIVELES = ['verde', 'amarilla', 'naranja', 'roja'];
 const GR_URL_SITIO_NUEVO_DEFECTO = 'https://web.jacelcastillo.com.co';
 
 add_action('admin_init', 'gr_registrar_ajustes');
-add_action('admin_menu', 'gr_agregar_pagina_ajustes');
+add_action('admin_menu', 'gr_agregar_pagina_ajustes', 11);
 
 function gr_registrar_ajustes(): void {
     register_setting('gr_ajustes', 'gr_alerta', [
@@ -71,7 +71,7 @@ function gr_sanear_alerta(mixed $entrada): array {
 }
 
 function gr_agregar_pagina_ajustes(): void {
-    add_options_page('Gestión del riesgo', 'Gestión del riesgo', 'manage_options', 'gr-ajustes', 'gr_pintar_ajustes');
+    add_submenu_page(GR_MENU, 'Ajustes de gestión del riesgo', 'Ajustes', 'manage_options', 'gr-ajustes', 'gr_pintar_ajustes');
 }
 
 function gr_pintar_ajustes(): void {
@@ -84,7 +84,8 @@ function gr_pintar_ajustes(): void {
     $etiquetas = ['verde' => 'Verde: sin alerta', 'amarilla' => 'Amarilla', 'naranja' => 'Naranja', 'roja' => 'Roja'];
     ?>
     <div class="wrap">
-        <h1>Gestión del riesgo</h1>
+        <h1>Ajustes de gestión del riesgo</h1>
+        <?php settings_errors(); ?>
         <form method="post" action="options.php">
             <?php settings_fields('gr_ajustes'); ?>
             <table class="form-table" role="presentation">

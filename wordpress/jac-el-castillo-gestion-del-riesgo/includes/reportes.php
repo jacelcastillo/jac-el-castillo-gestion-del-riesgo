@@ -25,12 +25,13 @@ add_filter('wp_insert_post_data', 'gr_forzar_reporte_privado');
 
 function gr_registrar_tipo_reporte(): void {
     register_post_type('gr_reporte', [
-        'labels' => ['name' => 'Reportes de riesgo', 'singular_name' => 'Reporte de riesgo', 'menu_name' => 'Reportes de riesgo', 'edit_item' => 'Reporte de riesgo', 'search_items' => 'Buscar reportes', 'not_found' => 'No hay reportes'],
+        'labels' => ['name' => 'Reportes de riesgo', 'singular_name' => 'Reporte de riesgo', 'menu_name' => 'Reportes de riesgo', 'all_items' => 'Reportes', 'edit_item' => 'Reporte de riesgo', 'search_items' => 'Buscar reportes', 'not_found' => 'No hay reportes'],
         'public' => false,
         'publicly_queryable' => false,
         'exclude_from_search' => true,
         'show_in_rest' => false,
         'show_ui' => true,
+        'show_in_menu' => GR_MENU,
         'show_in_nav_menus' => false,
         'has_archive' => false,
         'rewrite' => false,

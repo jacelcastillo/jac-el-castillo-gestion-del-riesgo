@@ -31,20 +31,21 @@ function gr_registrar_tipos(): void {
     $comun = [
         'public' => false,
         'show_ui' => true,
+        'show_in_menu' => GR_MENU,
         'show_in_rest' => false,
         'supports' => ['title', 'page-attributes'],
         'capability_type' => 'post',
     ];
     register_post_type('gr_contacto', $comun + [
-        'labels' => ['name' => 'Contactos de riesgo', 'singular_name' => 'Contacto de riesgo'],
+        'labels' => ['name' => 'Contactos de riesgo', 'singular_name' => 'Contacto de riesgo', 'all_items' => 'Contactos'],
         'menu_icon' => 'dashicons-phone',
     ]);
     register_post_type('gr_punto', $comun + [
-        'labels' => ['name' => 'Puntos del mapa', 'singular_name' => 'Punto del mapa'],
+        'labels' => ['name' => 'Puntos del mapa', 'singular_name' => 'Punto del mapa', 'all_items' => 'Puntos del mapa'],
         'menu_icon' => 'dashicons-location',
     ]);
     register_post_type('gr_recurso', $comun + [
-        'labels' => ['name' => 'Recursos de riesgo', 'singular_name' => 'Recurso de riesgo'],
+        'labels' => ['name' => 'Recursos de riesgo', 'singular_name' => 'Recurso de riesgo', 'all_items' => 'Recursos'],
         'menu_icon' => 'dashicons-media-document',
     ]);
 

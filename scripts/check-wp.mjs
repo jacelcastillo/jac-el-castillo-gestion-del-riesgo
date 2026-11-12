@@ -230,7 +230,7 @@ async function revisarLocal() {
 
   wp('option', 'update', 'gr_version', '0.4.0')
   const version050 = wp('option', 'get', 'gr_version')
-  check('migración 0.5.0: gr_version pasa de 0.4.0 a 0.5.0', version050.ok && version050.out.endsWith('0.5.0'), version050.out || version050.err)
+  check('migración: gr_version pasa de 0.4.0 a 0.5.1', version050.ok && version050.out.endsWith('0.5.1'), version050.out || version050.err)
 
   const { cookie } = await iniciarSesionAdmin()
   const pantallaPunto = await fetch(`${base}/wp-admin/post-new.php?post_type=gr_punto`, { headers: { cookie } }).then((r) => r.text())
@@ -238,7 +238,7 @@ async function revisarLocal() {
     'wp-admin: la pantalla de punto tiene el botón Agregar mi ubicación y su línea de estado',
     /<button[^>]*type="button"[^>]*id="gr_agregar_ubicacion"[^>]*>Agregar mi ubicación<\/button>/.test(pantallaPunto) && /id="gr_ubicacion_estado"[^>]*aria-live="polite"/.test(pantallaPunto),
   )
-  check('wp-admin: la pantalla de punto carga ubicacion-punto.js con la versión del plugin', /assets\/ubicacion-punto\.js\?ver=0\.5\.0/.test(pantallaPunto))
+  check('wp-admin: la pantalla de punto carga ubicacion-punto.js con la versión del plugin', /assets\/ubicacion-punto\.js\?ver=0\.5\.1/.test(pantallaPunto))
   const pantallaContacto = await fetch(`${base}/wp-admin/post-new.php?post_type=gr_contacto`, { headers: { cookie } }).then((r) => r.text())
   check('wp-admin: ubicacion-punto.js no se carga en otras pantallas', !pantallaContacto.includes('ubicacion-punto.js'))
   const js = await fetch(`${base}/wp-content/plugins/jac-el-castillo-gestion-del-riesgo/assets/ubicacion-punto.js`)
@@ -249,7 +249,7 @@ async function revisarLocal() {
     'wp-admin: la pantalla de recurso tiene el botón Elegir o subir archivo y el selector de medios',
     /<button[^>]*type="button"[^>]*id="gr_elegir_archivo"[^>]*>Elegir o subir archivo<\/button>/.test(pantallaRecurso) && pantallaRecurso.includes('media-views'),
   )
-  check('wp-admin: la pantalla de recurso carga recurso-archivo.js con la versión del plugin', /assets\/recurso-archivo\.js\?ver=0\.5\.0/.test(pantallaRecurso))
+  check('wp-admin: la pantalla de recurso carga recurso-archivo.js con la versión del plugin', /assets\/recurso-archivo\.js\?ver=0\.5\.1/.test(pantallaRecurso))
   check('wp-admin: recurso-archivo.js ni el selector de medios se cargan en otras pantallas', !pantallaContacto.includes('recurso-archivo.js') && !pantallaContacto.includes('media-views'))
   const jsRecurso = await fetch(`${base}/wp-content/plugins/jac-el-castillo-gestion-del-riesgo/assets/recurso-archivo.js`)
   check('recurso-archivo.js se sirve como JavaScript', jsRecurso.status === 200 && (jsRecurso.headers.get('content-type') ?? '').includes('javascript'), `${jsRecurso.status} ${jsRecurso.headers.get('content-type')}`)
